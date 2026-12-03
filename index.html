@@ -92,6 +92,7 @@ details.e dl{margin:8px 0 0}details.e dt{color:var(--mute);font-size:13px;margin
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;max-width:90vw}
 #toast.on{opacity:1}
 iframe.bib{width:100%;height:70vh;min-height:420px;border:1px solid var(--line);border-radius:14px;margin-top:12px;background:#fff}
+.qa{border-top:1px solid var(--line);padding-top:6px;margin-top:14px}.qa:first-of-type{border-top:0}.qa textarea{min-height:92px}.qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sunsoft);color:var(--sun);font-size:13px;font-weight:700;margin-right:8px;vertical-align:1px}
 @media(prefers-reduced-motion:reduce){.breath .c{animation:none}}
 </style>
 </head>
@@ -1343,7 +1344,7 @@ ko:{title:'매일의 영성훈련',other:'中文',streak:'일 연속',tabs:['오
  startH:'지금 시작하시겠어요?',startL:'10분이면 충분합니다. 본문을 읽고, 몇 가지 질문으로 말씀을 되새긴 뒤 기도로 이어갑니다.',startY:'네, 지금 할게요',startN:'지금은 어려워요',
  textK:'말씀묵상의 자리',textH:'어떤 본문으로 묵상할까요?',free:'자율 본문',freeS:'지금 읽고 있는 성경이나 마음에 둔 본문',rec:'오늘의 추천 본문',psg:'본문',psgPh:'예: 요한복음 15:1-11',
  readN:'성경을 펴서 본문을 천천히 두 번 읽어 주세요. 처음엔 전체 흐름을, 두 번째엔 마음에 머무는 단어를 찾으며 읽습니다.',readB:'다 읽었어요 — 묵상 질문으로',
- qK:'공동 질문',psgToday:'오늘 묵상한 본문',psgPh2:'예: 시편 23편',mine:'나의 묵상',prevQ:'이전 질문',nextQ:'다음 질문',toPray:'기도로 이어가기',
+ qK:'공동 질문',qAll:'말씀 앞에서 나를 돌아봅니다',qAllL:'마음에 닿는 질문부터 자유롭게 적어 보세요.',qSkip:'모든 칸을 채우지 않아도 괜찮습니다. 적은 내용은 자동으로 나의 기록에 저장됩니다.',psgToday:'오늘 묵상한 본문',psgPh2:'예: 시편 23편',mine:'나의 묵상',prevQ:'이전 질문',nextQ:'다음 질문',toPray:'기도로 이어가기',
  prK:'기도의 자리',prH:'어떤 기도로 머물까요?',prTopic:'오늘의 기도제목: ',prPick:'지금 마음에 맞는 기도를 하나 골라 보세요.',
  min:'분',start:'시작',amen:'아멘',breathN:'들숨에 앞 구절, 날숨에 뒷 구절',breathC:n=>`${n}번 드렸습니다`,prev:'이전',nextS:'다음 걸음',wpL:'주님께',wpPh:'주님, …',prayed:'기도를 마쳤어요',
  clK:'개인기도 및 실천',clH:'오늘의 결단을 삶으로',myDec:'나의 결단',oneThing:'오늘 실천할 한 가지',dirL:'영적지도자와 나누고 싶은 것 (선택)',dirPh:'묵상 중 분별이 필요했던 마음, 질문…',
@@ -1367,7 +1368,7 @@ zh:{title:'每日灵修操练',other:'한국어',streak:'连续天数',tabs:['�
  startH:'现在开始吗？',startL:'十分钟就够了。先读经文，用几个问题反刍神的话语，然后进入祷告。',startY:'好，现在开始',startN:'现在不太方便',
  textK:'默想的地方',textH:'今天用哪段经文默想？',free:'自选经文',freeS:'正在读的经卷，或心中想默想的经文',rec:'今日推荐经文',psg:'经文',psgPh:'例如：约翰福音 15:1-11',
  readN:'请打开圣经，慢慢读两遍。第一遍看整体脉络，第二遍寻找停留在心里的字句。',readB:'读完了——进入默想问题',
- qK:'共同问题',psgToday:'今天默想的经文',psgPh2:'例如：诗篇 23篇',mine:'我的默想',prevQ:'上一题',nextQ:'下一题',toPray:'进入祷告',
+ qK:'共同问题',qAll:'在神的话语面前省察自己',qAllL:'从触动你的问题开始，自由地写下来。',qSkip:'不必每一栏都填满。写下的内容会保存在“我的记录”里。',psgToday:'今天默想的经文',psgPh2:'例如：诗篇 23篇',mine:'我的默想',prevQ:'上一题',nextQ:'下一题',toPray:'进入祷告',
  prK:'祷告的地方',prH:'用哪种祷告安静在神面前？',prTopic:'今天的祷告事项：',prPick:'选一种适合你此刻心境的祷告。',
  min:'分钟',start:'开始',amen:'阿们',breathN:'吸气时默念前半句，呼气时默念后半句',breathC:n=>`已祷告 ${n} 次`,prev:'上一步',nextS:'下一步',wpL:'亲爱的主',wpPh:'主啊，……',prayed:'祷告结束了',
  clK:'个人祷告与实践',clH:'把今天的决定活出来',myDec:'我的决定',oneThing:'今天要实践的一件事',dirL:'想与属灵导师分享的（可选）',dirPh:'默想中需要分辨的心情、问题……',
@@ -1466,11 +1467,10 @@ const V={
   ${m==='rec'?`<div class="verse"><b>${esc(r[0])}</b>${esc(r[1])}</div>`:''}
   ${m?`<div id="bibx">${bibleBtns(S.entry.passage)}</div>`:''}
   ${m?`<p class="note">${t.readN}</p><div class="btns"><button class="b big p" data-a="read">${t.readB}</button></div>`:''}</section>`},
- reflect:()=>{const Q=C.questions,x=Q[Math.min(S.q,Q.length-1)];return `<section class="card">${back()}<div class="prog">${Q.map((_,i)=>`<i class="${i<=S.q?'on':''}"></i>`).join('')}</div>
-  <p class="kicker">${t.qK} ${S.q+1} / ${Q.length}${S.entry.passage?' · '+esc(S.entry.passage):''}</p><h2>${esc(x.q)}</h2><p class="lead">${esc(x.h)}</p>${S.q===0&&S.entry.passage&&bibleUrl(S.entry.passage)?`<a class="b ghost" href="${esc(bibleUrl(S.entry.passage))}" target="_blank" rel="noopener">${t.openBible} →</a>`:''}
-  ${S.q===0&&!S.entry.passage?`<label class="f" for="passage">${t.psgToday}</label><input type="text" id="passage" data-k="passage" placeholder="${t.psgPh2}" value="">`:''}
-  <label class="f" for="ans">${t.mine}</label><textarea id="ans" data-k="${esc(x.k)}">${esc(S.entry[x.k])}</textarea>
-  <div class="btns">${S.q>0?`<button class="b" data-a="qprev">${t.prevQ}</button>`:''}<button class="b big p" data-a="qnext">${S.q<Q.length-1?t.nextQ:t.toPray}</button></div></section>`},
+ reflect:()=>{const Q=C.questions;return `<section class="card">${back()}<p class="kicker">${t.qK}${S.entry.passage?' · '+esc(S.entry.passage):''}</p><h2>${t.qAll}</h2><p class="lead">${t.qAllL}</p>
+  ${S.entry.passage?(bibleUrl(S.entry.passage)?`<a class="b ghost" href="${esc(bibleUrl(S.entry.passage))}" target="_blank" rel="noopener">${t.openBible} →</a>`:''):`<label class="f" for="passage">${t.psgToday}</label><input type="text" id="passage" data-k="passage" placeholder="${t.psgPh2}" value="">`}
+  ${Q.map((x,i)=>`<div class="qa"><label class="f" for="q-${esc(x.k)}"><span class="qn">${i+1}</span>${esc(x.q)}</label><textarea id="q-${esc(x.k)}" data-k="${esc(x.k)}" placeholder="${esc(x.h)}">${esc(S.entry[x.k])}</textarea></div>`).join('')}
+  <div class="btns"><button class="b big p" data-a="qdone">${t.toPray}</button></div><p class="note">${t.qSkip}</p></section>`},
  prayc:()=>`<section class="card">${back()}<p class="kicker">${t.prK}</p><h2>${t.prH}</h2><p class="lead">${S.entry.prayer?t.prTopic+esc(S.entry.prayer):t.prPick}</p>
   <div class="grid">${Object.entries(C.prayers).map(([k,v])=>`<button class="opt" data-a="pray" data-v="${esc(k)}"><b>${esc(v.name)}</b><span>${esc(v.sub)}</span></button>`).join('')}</div></section>`,
  pray:()=>{const k=S.pr,v=C.prayers[k]||{};let body='';
@@ -1551,7 +1551,7 @@ let rt=null;function schedule(){clearTimeout(rt);const at=S.entry.remindAt&&new 
 function remind(at){save({remindAt:at.toISOString(),status:S.entry.status==='done'?'done':'later'});member({date:T,status:'later',streak:streak()});schedule();toast(t.tRemind(hm(at.toISOString())));render()}
 
 /* ───── 이벤트 ───── */
-document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)S.entry[k]=e.target.value;if(k==='passage'){const x=$('#bibx');if(x)x.innerHTML=bibleBtns(e.target.value)}});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){S.entry[k]=e.target.value;clearTimeout(save.d);save.d=setTimeout(()=>save(),1500)}if(k==='passage'){const x=$('#bibx');if(x)x.innerHTML=bibleBtns(e.target.value)}});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
  switch(a){
  case'inline':S.inline=!S.inline;{const x=$('#bibx');if(x)x.innerHTML=bibleBtns(S.entry.passage)}break;
@@ -1563,8 +1563,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  case'no':go('start');break;
  case'mode':S.entry.mode=v;if(v==='rec')S.entry.passage=recToday()[0];else if(S.entry.passage===recToday()[0])S.entry.passage='';render();break;
  case'read':save();S.q=0;go('reflect');break;
- case'qnext':save();if(S.q<C.questions.length-1){S.q++;render()}else{save({status:S.entry.status==='done'?'done':'praying'});member({date:T,status:'praying',streak:streak()});go('prayc')}break;
- case'qprev':S.q--;render();break;
+ case'qdone':save();if(S.entry.status!=='done'){save({status:'praying'});member({date:T,status:'praying',streak:streak()})}go('prayc');break;
  case'pray':S.pr=v;S.step=0;save({prayerType:v});go('pray');break;
  case'min':S.min=+v;render();break;
  case'tstart':startSilence();break;
